@@ -1,0 +1,34 @@
+﻿<Window x:Class="WpfAppMergePdf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfAppMergePdf"
+        mc:Ignorable="d"
+        Title="Об`єднати pdf" Height="350" Width="400">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <ToolBar>
+            <Button Content="+ Додати" Command="{Binding BCAdd}"/>
+            <Button Content="- Видалити" Command="{Binding BCMinus}"/>
+            <Button Content="Очистити" Command="{Binding BCClear}" Background="LightPink"/>
+            <Button Content="PDF Об`єднати" Command="{Binding BCProceed}" Background="LightGreen"/>
+        </ToolBar>
+        <ListBox x:Name="FilesList"
+                 AllowDrop="True"
+                 Drop="FilesList_Drop"
+                 DragOver="FilesList_DragOver"
+                 Grid.Row="1" 
+                 ItemsSource="{Binding Items}" SelectedItem="{Binding Item}">
+            
+        </ListBox>
+        <StatusBar Grid.Row="2">
+            <StatusBarItem Content="{Binding Status}"/>
+        </StatusBar>
+
+    </Grid>
+</Window>
